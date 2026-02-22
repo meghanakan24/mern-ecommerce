@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import Product from "../models/product.model.js";
-import redis from "../lib/redis.js";
+import {redis} from "../lib/redis.js";
 import cloudinary from "../lib/cloudinary.js";
 
 async function updateFeaturedProductsCache() {

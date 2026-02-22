@@ -1,7 +1,10 @@
+
+import "./config/env.js";
 import express from "express";
-import dotenv from "dotenv";
-import cookieParser from "cookie-parser";
+import { redis } from "./lib/redis.js";
 import path from "path";
+import cookieParser from "cookie-parser";
+
 import helmet from "helmet";
 import cors from "cors";
 
@@ -14,7 +17,6 @@ import analyticsRoutes from "./routes/analytics.route.js";
 
 import { connectDB } from "./lib/db.js";
 
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -69,6 +71,11 @@ if (process.env.NODE_ENV !== "development") {
 
 const start = async () => {
   await connectDB();
+
+  await redis.set("test", "meghana");
+  const value = await redis.get("test");
+  console.log("Redis working:", value);
+
   app.listen(PORT, () => console.log(`Server is listening on port ${PORT}...`));
 };
 

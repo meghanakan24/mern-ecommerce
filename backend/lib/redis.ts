@@ -1,13 +1,6 @@
-import { Redis } from "ioredis";
-import doentv from "dotenv";
+import { Redis } from "@upstash/redis";
 
-doentv.config();
-
-const redisUrl = process.env.UPSTASH_REDIS_URL;
-
-if (!redisUrl) {
-  throw new Error("UPSTASH_REDIS_URL environment variable is not set");
-}
-
-const redis = new Redis(redisUrl);
-export default redis;
+export const redis = new Redis({
+  url: process.env.UPSTASH_REDIS_REST_URL,
+  token: process.env.UPSTASH_REDIS_REST_TOKEN,
+});

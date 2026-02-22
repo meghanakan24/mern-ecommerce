@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import redis from "../lib/redis.js";
+import {redis} from "../lib/redis.js";
 import User from "../models/user.model.js";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import type { AuthenticatedRequest } from "../middleware/auth.middleware.js";
